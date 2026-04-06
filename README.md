@@ -149,6 +149,48 @@ curl https://your-api.fastapi.cloud/model/PYTHON
 
 ---
 
+## 📬 Email Integration: Resend SDK
+ 
+Most portfolio projects skip feedback entirely. This one doesn't.
+ 
+The `/feedback` endpoint is powered by the **[Resend SDK](https://resend.com)** — a developer-first email API that makes sending transactional emails feel like it should have always been this easy.
+ 
+```
+[ User submits feedback on frontend ]
+            │
+            │  POST /feedback  { name, email, message }
+            ▼
+  ┌──────────────────────────────┐
+  │   Pydantic validates schema  │   ← Name, email, feedback — all typed
+  └──────────────┬───────────────┘
+                 │
+  ┌──────────────▼───────────────┐
+  │     Resend SDK fires email   │   ← Templated HTML email, not plain text
+  └──────────────┬───────────────┘
+                 │
+                 ▼
+  📥 Lands in Sudarshan's inbox — formatted, readable, actionable
+```
+ 
+**Why Resend over nodemailer / SMTP config hell?**
+ 
+```
+✅  Three lines to send a production email — seriously
+✅  Developer-first API, no SMTP credentials to cry over
+✅  Custom HTML email templates — inbox looks 🔥, not like a 2003 alert
+✅  Reliable deliverability — doesn't end up in spam
+✅  Secure API key via os.environ — no hardcoded secrets
+```
+ 
+```
+ 
+The email itself isn't a raw text dump — it's a **fully styled HTML template** with a gradient header, structured info blocks, and clean typography. Because if someone took the time to write feedback, they deserve a proper confirmation, and the developer deserves a readable inbox.
+ 
+---
+```
+ 
+```
+
 ## 🌩️ Deployment: FastAPI Cloud
 
 This backend is deployed on **[FastAPI Cloud](https://fastapi.tiangolo.com/deployment/)** — the official cloud platform by the FastAPI team themselves. Not some random PaaS with questionable cold starts.
@@ -177,7 +219,7 @@ The backend is configured with a **production-grade CORS policy** to communicate
 | **Deployment** | FastAPI Cloud | Official. Managed. Zero drama. |
 | **Secret Management** | `os.environ` | Classic, secure, universally understood |
 | **CORS** | FastAPI Middleware | Production-hardened origin policy |
-
+| **Email** | Resend SDK | Transactional email, developer-first API |
 ---
 
 
