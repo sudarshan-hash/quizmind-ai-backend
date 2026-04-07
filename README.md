@@ -203,8 +203,9 @@ Why FastAPI Cloud?
 ✅  Optimized runtime environment — no fighting with Dockerfile nonsense
 ✅  Scales seamlessly with the Groq SDK's throughput
 ✅  Native ASGI support — async all the way down
-```
 
+```
+```
 The backend is configured with a **production-grade CORS policy** to communicate securely with the frontend hosted on Netlify, ensuring no unauthorized origins can hit the AI generation endpoint.
 
 ---
